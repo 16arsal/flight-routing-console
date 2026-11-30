@@ -1,8 +1,8 @@
-# C++ Flight Management System
+# Flight routing and reservations
 
-A menu-driven C++ console program for practicing flight scheduling, graph traversal, reservations, passenger lookup, and basic sorting/searching operations.
+A single-file C++ console app for a small flight network connecting Karachi, Lahore and Islamabad. Use the menu to look up departures, explore routes and manage reservations. The source shows how graph traversal and passenger records fit together in one application.
 
-The project is self-contained in one source file, `FlightManagementSystem.cpp`, and uses a small hardcoded flight network between Karachi, Lahore, and Islamabad.
+[Read the source](FlightManagementSystem.cpp) · [Build and run](#build-and-run) · [See a sample session](#example-interaction)
 
 ## What This Project Demonstrates
 
