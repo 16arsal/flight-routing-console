@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include <vector>
 #include <algorithm>
 #include <unordered_map>
@@ -333,7 +334,7 @@ int main() {
     // Add more city data as needed
 
     // Choose the operation to perform
-    int choice;
+    int choice = -1;
     do {
         std::cout << "1. Show all cities\n"
                   << "2. Show departures for a city\n"
@@ -347,7 +348,14 @@ int main() {
                   << "10. Print a list of passengers for a particular flight (in order of last name)\n"
                   << "0. Exit\n"
                   << "Enter your choice: ";
-        std::cin >> choice;
+        if (!(std::cin >> choice)) {
+            if (std::cin.eof()) break;
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid choice. Please try again.\n";
+            choice = -1;
+            continue;
+        }
 
         switch (choice) {
             case 1: // Show all cities
@@ -433,7 +441,13 @@ int main() {
                 {
                     int flightNo;
                     std::cout << "Enter the flight number: ";
-                    std::cin >> flightNo;
+                    if (!(std::cin >> flightNo)) {
+                        if (std::cin.eof()) return 0;
+                        std::cin.clear();
+                        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                        std::cout << "Enter a numeric flight number.\n";
+                        break;
+                    }
                     PrintPassengersForFlight(flights, flightNo);
                 }
                 break;
