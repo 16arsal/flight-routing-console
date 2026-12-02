@@ -228,8 +228,8 @@ void MakeReservation(const std::vector<FlightType>& flights, const std::string& 
         ReservationType reservation;
         reservation.reservationNo = ++reservationCounter;
         reservation.passengerName = firstName + " " + lastName;
-        reservation.startCity = startCity;
-        reservation.endCity = endCity;
+        reservation.startCity = selectedFlight->startCity;
+        reservation.endCity = selectedFlight->endCity;
         reservation.flightNo = selectedFlight->FlightNo;
         reservation.departureTime = selectedFlight->timeDepart;
         reservation.arrivalTime = selectedFlight->timeArrival;
