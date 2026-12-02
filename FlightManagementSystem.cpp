@@ -62,6 +62,7 @@ CityListType cityList[MAXCITY];
 FlightType flightList[MAXCITY];
 ReservationType reservations[MAXPASSENGERS];
 int reservationCounter = 0;
+int nextReservationNo = 1;
 
 // Function to show all cities
 void ShowAllCities() {
@@ -226,7 +227,7 @@ void MakeReservation(const std::vector<FlightType>& flights, const std::string& 
         }
 
         ReservationType reservation;
-        reservation.reservationNo = ++reservationCounter;
+        reservation.reservationNo = nextReservationNo++;
         reservation.passengerName = firstName + " " + lastName;
         reservation.startCity = selectedFlight->startCity;
         reservation.endCity = selectedFlight->endCity;
@@ -235,7 +236,7 @@ void MakeReservation(const std::vector<FlightType>& flights, const std::string& 
         reservation.arrivalTime = selectedFlight->timeArrival;
 
         // Add the reservation to the array
-        reservations[reservationCounter - 1] = reservation;
+        reservations[reservationCounter++] = reservation;
 
         std::cout << "Reservation successful. Reservation No: " << reservation.reservationNo << std::endl;
     } else {
@@ -245,7 +246,8 @@ void MakeReservation(const std::vector<FlightType>& flights, const std::string& 
 
 // Function to print a passenger's reservation schedule
 void PrintPassengerSchedule(const std::string& passengerName) {
-    for (const auto& reservation : reservations) {
+    for (int i = 0; i < reservationCounter; ++i) {
+        const auto& reservation = reservations[i];
         if (reservation.passengerName == passengerName) {
             std::cout << "Reservation No: " << reservation.reservationNo
                       << ", Passenger Name: " << reservation.passengerName
@@ -279,7 +281,8 @@ void DeletePassengerReservation(const std::string& passengerName) {
 // Function to print a list of passengers for a particular flight (in order of last name)
 void PrintPassengersForFlight(const std::vector<FlightType>& flights, int flightNo) {
     std::vector<ReservationType> passengersForFlight;
-    for (const auto& reservation : reservations) {
+    for (int i = 0; i < reservationCounter; ++i) {
+        const auto& reservation = reservations[i];
         for (const auto& flight : flights) {
             if (reservation.flightNo == flightNo && strcmp(flight.startCity, reservation.startCity) == 0 && strcmp(flight.endCity, reservation.endCity) == 0) {
                 passengersForFlight.push_back(reservation);
