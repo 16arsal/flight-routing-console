@@ -50,6 +50,7 @@ struct CityListType {
 struct ReservationType {
     int reservationNo;
     std::string passengerName;
+    std::string lastName;
     const char* startCity;
     const char* endCity;
     int flightNo;
@@ -229,6 +230,7 @@ void MakeReservation(const std::vector<FlightType>& flights, const std::string& 
         ReservationType reservation;
         reservation.reservationNo = nextReservationNo++;
         reservation.passengerName = firstName + " " + lastName;
+        reservation.lastName = lastName;
         reservation.startCity = selectedFlight->startCity;
         reservation.endCity = selectedFlight->endCity;
         reservation.flightNo = selectedFlight->FlightNo;
@@ -291,6 +293,7 @@ void PrintPassengersForFlight(const std::vector<FlightType>& flights, int flight
         }
     }
     std::sort(passengersForFlight.begin(), passengersForFlight.end(), [](const ReservationType& a, const ReservationType& b) {
+        if (a.lastName != b.lastName) return a.lastName < b.lastName;
         return a.passengerName < b.passengerName;
     });
 
